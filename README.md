@@ -12,9 +12,9 @@ a timestamp.
 
 ## Live demo
 
-`demo/` is a self-contained static page (visual-led): the **before/after timeline** of *"The Cave of
+`docs/` is a self-contained static page (visual-led): the **before/after timeline** of *"The Cave of
 Polyphemus,"* showing the laugh cue slide into alignment, plus a 0:40–0:55 audio comparison. Enable
-GitHub Pages (Settings → Pages → deploy from `main`, `/demo`) to serve it as a live URL.
+GitHub Pages (Settings → Pages → deploy from `main`, `/docs`) to serve it as a live URL.
 
 ## Two implementations
 
@@ -37,7 +37,7 @@ Each carries the Timeline Surgeon DAW modules + tests:
 ## Note
 
 This is the **DAW portion** extracted from the Dramatis monorepo for showcase — the modules import
-from the broader Dramatis runtime, so they are not standalone-runnable here. The `demo/` page is
+from the broader Dramatis runtime, so they are not standalone-runnable here. The `docs/` page is
 fully self-contained.
 
 ## Credits
