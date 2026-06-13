@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timeline Surgeon — Dramatis DAW</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0d1117; color: #e6edf3;
+         font: 16px/1.55 -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 40px 20px 80px; }
+  h1 { font-size: 30px; margin: 0 0 6px; letter-spacing: -0.02em; }
+  .sub { color: #9da7b3; margin: 0 0 32px; max-width: 64ch; }
+  .sub b { color: #e6edf3; }
+  .toggle { display: inline-flex; border: 1px solid #30363d; border-radius: 10px; overflow: hidden; margin-bottom: 14px; }
+  .toggle button { background: #161b22; color: #9da7b3; border: 0; padding: 9px 22px; font-size: 15px; cursor: pointer; }
+  .toggle button.active { background: #1f6feb; color: #fff; }
+  figure { margin: 0; background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 18px; }
+  figure img { width: 100%; height: auto; display: block; background: #0d1117; border-radius: 6px; }
+  figcaption { color: #9da7b3; font-size: 14px; margin-top: 12px; min-height: 2.6em; }
+  figcaption b { color: #58a6ff; }
+  .audio { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 30px; }
+  .audio div { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 14px 16px; }
+  .audio h3 { margin: 0 0 10px; font-size: 15px; color: #9da7b3; font-weight: 600; }
+  audio { width: 100%; }
+  .note { grid-column: 1 / -1; color: #6e7681; font-size: 13px; margin: 4px 0 0; }
+  footer { margin-top: 48px; color: #6e7681; font-size: 13px; }
+  a { color: #58a6ff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Timeline Surgeon</h1>
+  <p class="sub">An <b>agent-facing DAW</b> for narrative audio. The AI <b>sees</b> the timeline,
+  <b>aligns</b> a sound effect's peak to the narration, and <b>verifies</b> the fix — no GUI, no
+  guessing. Below: the giant's laugh in <i>"The Cave of Polyphemus,"</i> before and after the
+  surgeon aligns its peak to the stressed syllable.</p>
+
+  <div class="toggle">
+    <button id="b-before" class="active">Before</button>
+    <button id="b-after">After</button>
+  </div>
+  <figure>
+    <img id="tl" src="before.svg" alt="Timeline">
+    <figcaption id="cap"></figcaption>
+  </figure>
+
+  <div class="audio">
+    <div><h3>Before — 0:40–0:55</h3><audio controls preload="none" src="before_40-55.wav"></audio></div>
+    <div><h3>After — 0:40–0:55</h3><audio controls preload="none" src="after_40-55.wav"></audio></div>
+    <p class="note">The fix is a <b>timing alignment</b> — clearest in the timeline above; the audio
+    difference is subtle within the full mix.</p>
+  </div>
+
+  <footer>Dramatis DAW · Timeline Surgeon · helLf1nGer · tanny2109</footer>
+</div>
+
+<script>
+  var img = document.getElementById('tl'), cap = document.getElementById('cap');
+  var bB = document.getElementById('b-before'), bA = document.getElementById('b-after');
+  var capBefore = "Before — the giant's 5-second laugh peaks ~1.4s late, landing on “wine black in his beard.”";
+  var capA = "After — the surgeon aligned the laugh's peak onto the stressed syllable “laughed.” The clip bar has slid earlier on the SFX lane.";
+  function show(which){
+    var after = which === 'after';
+    img.src = after ? 'after.svg' : 'before.svg';
+    cap.innerHTML = after ? capA : capBefore;
+    bA.classList.toggle('active', after);
+    bB.classList.toggle('active', !after);
+  }
+  bB.onclick = function(){ show('before'); };
+  bA.onclick = function(){ show('after'); };
+  show('before');
+</script>
+</body>
+</html>
